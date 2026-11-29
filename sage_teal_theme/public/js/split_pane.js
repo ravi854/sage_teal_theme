@@ -7,6 +7,7 @@
         '.dock',
         '.sidebar-panel',
         '.sidebar-collapse-arrow',
+        '.splash',
         '.body-sidebar-placeholder',
         '.body-sidebar',
         '.app-sidebar',
@@ -84,19 +85,32 @@ if (window.self !== window.top) {
     if (openFullEl) openFullEl.href = formUrl;
 
     if (iframe) {
-      iframe.src = formUrl;
-      iframe.onload = function () {
-        try {
-          var idoc = iframe.contentDocument || iframe.contentWindow.document;
-          if (!idoc) return;
-          var style = idoc.createElement('style');
-          style.textContent =
-            'header.navbar, .layout-side-section, .body-sidebar-container, .app-sidebar { display: none !important; }' +
-            '.main-section { margin-left: 0 !important; padding-top: 0 !important; }' +
-            '.page-head { top: 0 !important; }';
-          idoc.head.appendChild(style);
-        } catch (err) {}
-      };
+      var usedSpa = false;
+      try {
+        var iwin = iframe.contentWindow;
+        var curSrc = iframe.getAttribute('src') || '';
+        if (iwin && iwin.frappe && typeof iwin.frappe.set_route === 'function' && curSrc && curSrc !== 'about:blank') {
+          iwin.frappe.set_route('Form', doctype, name);
+          usedSpa = true;
+        }
+      } catch (e) {}
+
+      if (!usedSpa) {
+        iframe.onload = function () {
+          try {
+            var idoc = iframe.contentDocument || iframe.contentWindow.document;
+            if (!idoc) return;
+            var style = idoc.createElement('style');
+            style.textContent =
+              'header.navbar, .layout-side-section, .body-sidebar-container, .body-sidebar-placeholder, .dock, .sidebar-panel, .sidebar-collapse-arrow, .app-sidebar, .splash { display: none !important; width: 0 !important; min-width: 0 !important; }' +
+              'html, body { --sidebar-width: 0px !important; }' +
+              '.main-section, .page-container { margin-left: 0 !important; padding-top: 0 !important; width: 100% !important; }' +
+              '.page-head { top: 0 !important; }';
+            (idoc.head || idoc.documentElement).appendChild(style);
+          } catch (err) {}
+        };
+        iframe.src = formUrl;
+      }
     }
 
     document.querySelectorAll('.list-row-container').forEach(function (row) {
