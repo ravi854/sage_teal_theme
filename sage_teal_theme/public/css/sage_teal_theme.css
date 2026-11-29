@@ -416,3 +416,62 @@ body.stt-split-active .page-container:not([style*="display: none"]) .layout-main
     width: 0 !important;
   }
 }
+
+/* Hide inner left sidebar inside Split View pane */
+.split-view .layout-side-section,
+.split-view-container .layout-side-section,
+.split-pane .layout-side-section,
+[data-view="Split"] .layout-side-section,
+.split-view .desk-sidebar,
+.split-view-container .desk-sidebar,
+.split-pane .desk-sidebar {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+}
+
+.split-view .layout-main-section-wrapper,
+.split-view-container .layout-main-section-wrapper,
+.split-pane .layout-main-section-wrapper,
+[data-view="Split"] .layout-main-section-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 1 1 100% !important;
+}
+
+/* Hide left sidebar rail & list sidebar when Split View is active */
+body.stt-split-active .body-sidebar-container,
+body.stt-split-active .body-sidebar,
+body.stt-split-active .desk-sidebar,
+body.stt-split-active .layout-side-section {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+}
+
+/* Hide Frappe v16 vertical app icon rail when inside Split View iframe */
+html.stt-in-iframe .body-sidebar-container,
+html.stt-in-iframe .body-sidebar-placeholder,
+html.stt-in-iframe .body-sidebar,
+html.stt-in-iframe .desk-sidebar,
+html.stt-in-iframe .layout-side-section {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  visibility: hidden !important;
+}
+
+html.stt-in-iframe,
+html.stt-in-iframe body {
+  --sidebar-width: 0px !important;
+}
+
+html.stt-in-iframe .main-section,
+html.stt-in-iframe .page-container,
+html.stt-in-iframe .layout-main-section-wrapper {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}

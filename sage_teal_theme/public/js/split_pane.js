@@ -1,4 +1,43 @@
 (function () {
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('stt-in-iframe');
+    var hideIframeRail = function () {
+      var sels = [
+        '.body-sidebar-container',
+        '.dock',
+        '.sidebar-panel',
+        '.sidebar-collapse-arrow',
+        '.body-sidebar-placeholder',
+        '.body-sidebar',
+        '.app-sidebar',
+        '.sidebar-rail',
+        '.desk-sidebar',
+        '.layout-side-section'
+      ];
+      document.querySelectorAll(sels.join(',')).forEach(function (el) {
+        el.style.setProperty('display', 'none', 'important');
+        el.style.setProperty('width', '0px', 'important');
+        el.style.setProperty('min-width', '0px', 'important');
+      });
+      // Also hide any direct first-child sidebar container inside .main-section / #body
+      var mainWrap = document.querySelector('.main-section, #body, .desk-page');
+      if (mainWrap && mainWrap.firstElementChild) {
+        var fc = mainWrap.firstElementChild;
+        if (fc.offsetWidth > 0 && fc.offsetWidth <= 90 && fc.querySelector('svg, img')) {
+          fc.style.setProperty('display', 'none', 'important');
+          fc.style.setProperty('width', '0px', 'important');
+        }
+      }
+    };
+    hideIframeRail();
+    setInterval(hideIframeRail, 350);
+  }
+})();
+
+if (window.self !== window.top) {
+  document.documentElement.classList.add('stt-in-iframe');
+}
+(function () {
   var splitActive = false;
   var activeDoctype = null;
 
@@ -157,6 +196,21 @@
       layoutMain.appendChild(rightPane);
 
       rightPane.querySelector('#stt-split-close-btn').addEventListener('click', closeSplitPane);
+      var splitIframe = rightPane.querySelector('#stt-split-iframe');
+      if (splitIframe && !splitIframe.dataset.sttHideSidebarBound) {
+        splitIframe.dataset.sttHideSidebarBound = '1';
+        splitIframe.addEventListener('load', function () {
+          try {
+            var idoc = splitIframe.contentDocument || (splitIframe.contentWindow && splitIframe.contentWindow.document);
+            if (idoc && !idoc.getElementById('stt-iframe-hide-sidebar')) {
+              var st = idoc.createElement('style');
+              st.id = 'stt-iframe-hide-sidebar';
+              st.textContent = '.body-sidebar-container, .body-sidebar-placeholder, .dock, .sidebar-panel, .sidebar-collapse-arrow, .body-sidebar, .desk-sidebar, .layout-side-section { display: none !important; width: 0 !important; min-width: 0 !important; } html, body { --sidebar-width: 0px !important; } .main-section, .page-container { margin-left: 0 !important; width: 100% !important; } .layout-main-section-wrapper { width: 100% !important; max-width: 100% !important; flex: 1 1 100% !important; }';
+              (idoc.head || idoc.documentElement).appendChild(st);
+            }
+          } catch (e) {}
+        });
+      }
       bindResizer(layoutMain, leftPane, resizer, rightPane.querySelector('#stt-split-iframe'));
     }
 
