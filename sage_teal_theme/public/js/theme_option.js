@@ -106,3 +106,58 @@
     });
   }
 })();
+
+// Mobile Navigation Theme Menu Support (Frappe v16 mobile_nav.js)
+(function () {
+  var injectMobileSageTeal = function () {
+    document.querySelectorAll('.desk-mobile-sheet, .mobile-nav-sheet, .dropdown-menu, [role="dialog"]').forEach(function (sheet) {
+      if (sheet.querySelector('.stt-mobile-sage-option')) return;
+      var items = Array.from(sheet.querySelectorAll('a, button, li, div[role="button"], .theme-option'));
+      var darkOrAuto = items.find(function (el) {
+        var t = (el.textContent || '').trim();
+        return t === 'Automatic' || t === 'Dark';
+      });
+      var hasLight = items.some(function (el) {
+        return (el.textContent || '').trim() === 'Light';
+      });
+      if (!darkOrAuto || !hasLight) return;
+
+      var clone = darkOrAuto.cloneNode(true);
+      clone.classList.add('stt-mobile-sage-option');
+      // Replace visible text node with "Sage Teal"
+      var replaced = false;
+      clone.querySelectorAll('*').forEach(function (child) {
+        if (!replaced && child.children.length === 0 && child.textContent.trim().length > 0) {
+          child.textContent = 'Sage Teal';
+          replaced = true;
+        }
+      });
+      if (!replaced) clone.textContent = 'Sage Teal';
+
+      clone.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        document.documentElement.setAttribute('data-stt-theme', 'sage-teal');
+        document.documentElement.setAttribute('data-theme', 'light');
+        try { localStorage.setItem('stt_selected_desk_theme', 'Sage Teal'); } catch (err) {}
+        if (window.frappe && frappe.boot && frappe.boot.user) {
+          frappe.boot.user.desk_theme = 'Sage Teal';
+        }
+        if (window.frappe && frappe.show_alert) {
+          frappe.show_alert(__('Theme Changed to Sage Teal'), 3);
+        }
+        if (window.frappe && frappe.xcall) {
+          frappe.xcall('sage_teal_theme.api.switch_theme', { theme: 'Sage Teal' });
+        }
+      });
+
+      darkOrAuto.parentNode.insertBefore(clone, darkOrAuto);
+    });
+  };
+
+  if (window.MutationObserver && document.body) {
+    var mObs = new MutationObserver(injectMobileSageTeal);
+    mObs.observe(document.body, { childList: true, subtree: true });
+  }
+  setInterval(injectMobileSageTeal, 800);
+})();
