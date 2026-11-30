@@ -24,8 +24,10 @@
       try { localStorage.setItem(STORAGE_KEY, 'Automatic'); } catch (e) {}
       return 'Automatic';
     }
-    root.setAttribute('data-theme-mode', 'light');
-    root.setAttribute('data-theme', 'light');
+    if (val === 'light') {
+      root.setAttribute('data-theme-mode', 'light');
+      root.setAttribute('data-theme', 'light');
+    }
     try { localStorage.setItem(STORAGE_KEY, 'Light'); } catch (e) {}
     return 'Light';
   }
@@ -37,7 +39,7 @@
     // Prefer DB bootTheme if it is explicitly Sage Teal, Dark, or Automatic; if DB defaulted to Light while localStorage is Sage Teal, keep Sage Teal
     if (bootTheme && bootTheme.toLowerCase() !== 'light') return bootTheme;
     if (lsTheme) return lsTheme;
-    return bootTheme || 'Sage Teal';
+    return bootTheme || 'Light';
   }
 
   applySttTheme(getSavedTheme());

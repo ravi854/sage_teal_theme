@@ -3,16 +3,23 @@ from frappe.custom.doctype.property_setter.property_setter import make_property_
 
 
 def setup_sage_teal_theme():
-    """Ensure 'Sage Teal' is registered in User.desk_theme options on every install/migrate."""
-    make_property_setter(
-        "User",
-        "desk_theme",
-        "options",
-        "Light\nDark\nAutomatic\nSage Teal",
-        "Text",
-        validate_fields_for_doctype=False,
-    )
-    frappe.db.commit()
+    """Append 'Sage Teal' to existing User.desk_theme options without removing other custom themes."""
+    meta = frappe.get_meta("User")
+    field = meta.get_field("desk_theme")
+    existing_raw = (field.options if field and field.options else "Light\nDark\nAutomatic")
+    options = [opt.strip() for opt in existing_raw.split("\n") if opt.strip()]
+
+    if "Sage Teal" not in options:
+        options.append("Sage Teal")
+        make_property_setter(
+            "User",
+            "desk_theme",
+            "options",
+            "\n".join(options),
+            "Text",
+            validate_fields_for_doctype=False,
+        )
+        frappe.db.commit()
 
 
 def after_install():
