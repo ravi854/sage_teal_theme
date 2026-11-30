@@ -163,3 +163,138 @@
   }
   setInterval(injectMobileSageTeal, 800);
 })();
+
+// Ensure User Profile Desk Theme <select> & DocType meta always include "Sage Teal" on mobile and desktop
+(function () {
+  var patchUserDeskThemeSelect = function () {
+    // 1. Patch cached DocType meta in memory
+    if (window.frappe && frappe.meta && frappe.meta.docfield_map && frappe.meta.docfield_map.User && frappe.meta.docfield_map.User.desk_theme) {
+      var df = frappe.meta.docfield_map.User.desk_theme;
+      if (typeof df.options === 'string' && df.options.indexOf('Sage Teal') === -1) {
+        df.options = df.options.trim() + '\nSage Teal';
+      } else if (Array.isArray(df.options) && df.options.indexOf('Sage Teal') === -1) {
+        df.options.push('Sage Teal');
+      }
+    }
+
+    // 2. Directly append <option value="Sage Teal">Sage Teal</option> to any rendered desk_theme <select>
+    document.querySelectorAll('select[data-fieldname="desk_theme"]').forEach(function (sel) {
+      var hasSage = Array.from(sel.options).some(function (o) { return o.value === 'Sage Teal'; });
+      if (!hasSage) {
+        var opt = document.createElement('option');
+        opt.value = 'Sage Teal';
+        opt.textContent = 'Sage Teal';
+        sel.appendChild(opt);
+        var cur = (window.frappe && frappe.boot && frappe.boot.user && frappe.boot.user.desk_theme) || localStorage.getItem('stt_selected_desk_theme');
+        if (cur === 'Sage Teal') {
+          sel.value = 'Sage Teal';
+        }
+      }
+    });
+  };
+
+  patchUserDeskThemeSelect();
+  setInterval(patchUserDeskThemeSelect, 500);
+})();
+
+// Mobile /desk/profile Page Island: Include "Sage Teal" in the tap-to-cycle Theme row
+(function () {
+  var MOBILE_CYCLE = ['Light', 'Dark', 'Automatic', 'Sage Teal'];
+
+  function getCurrentMobileTheme() {
+    if (document.documentElement.getAttribute('data-stt-theme') === 'sage-teal') {
+      return 'Sage Teal';
+    }
+    var mode = (document.documentElement.getAttribute('data-theme-mode') || 'light').toLowerCase();
+    if (mode === 'dark') return 'Dark';
+    if (mode === 'automatic') return 'Automatic';
+    return 'Light';
+  }
+
+  function applyMobileThemeChoice(choice) {
+    var root = document.documentElement;
+    if (choice === 'Sage Teal') {
+      root.setAttribute('data-stt-theme', 'sage-teal');
+      root.setAttribute('data-theme', 'light');
+    } else {
+      root.removeAttribute('data-stt-theme');
+      var low = choice.toLowerCase();
+      root.setAttribute('data-theme-mode', low);
+      if (low === 'automatic') {
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      } else {
+        root.setAttribute('data-theme', low);
+      }
+    }
+    try { localStorage.setItem('stt_selected_desk_theme', choice); } catch (e) {}
+    if (window.frappe && frappe.boot && frappe.boot.user) {
+      frappe.boot.user.desk_theme = choice;
+    }
+    if (window.frappe && frappe.xcall) {
+      frappe.xcall('sage_teal_theme.api.switch_theme', { theme: choice });
+    }
+  }
+
+  function queryAllDeep(selector, root) {
+    root = root || document;
+    var results = Array.from(root.querySelectorAll(selector));
+    root.querySelectorAll('*').forEach(function (el) {
+      if (el.shadowRoot) {
+        results = results.concat(queryAllDeep(selector, el.shadowRoot));
+      }
+    });
+    return results;
+  }
+
+  function findMobileThemeRow() {
+    var btns = queryAllDeep('button');
+    for (var i = 0; i < btns.length; i++) {
+      var btn = btns[i];
+      var spans = Array.from(btn.querySelectorAll('span')).filter(function (s) {
+        return s.children.length === 0 && s.textContent.trim().length > 0;
+      });
+      var labelSpan = spans.find(function (s) { return s.textContent.trim() === 'Theme'; });
+      var valueSpan = spans.find(function (s) {
+        return ['Light', 'Dark', 'Automatic', 'Sage Teal'].indexOf(s.textContent.trim()) !== -1;
+      });
+      if (labelSpan && valueSpan) {
+        return { row: btn, valueEl: valueSpan };
+      }
+    }
+    return null;
+  }
+
+  function syncMobileProfileThemeRow() {
+    var found = findMobileThemeRow();
+    if (!found) return;
+
+    var cur = getCurrentMobileTheme();
+    if (found.valueEl.textContent.trim() !== cur) {
+      found.valueEl.textContent = cur;
+    }
+
+    if (!found.row.dataset.sttMobileBound) {
+      found.row.dataset.sttMobileBound = '1';
+      found.row.addEventListener(
+        'click',
+        function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          var current = getCurrentMobileTheme();
+          var idx = MOBILE_CYCLE.indexOf(current);
+          var next = MOBILE_CYCLE[(idx + 1) % MOBILE_CYCLE.length];
+          applyMobileThemeChoice(next);
+          found.valueEl.textContent = next;
+          if (window.frappe && frappe.show_alert) {
+            frappe.show_alert(__('Theme Changed to {0}', [next]), 2);
+          }
+        },
+        true
+      );
+    }
+  }
+
+  setInterval(syncMobileProfileThemeRow, 200);
+})();
