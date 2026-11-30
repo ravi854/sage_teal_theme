@@ -1,5 +1,4 @@
-:root,
-[data-theme="light"] {
+{
   --primary: #0f766e;
   --primary-color: #0f766e;
   --btn-primary: #0f766e;
@@ -19,193 +18,256 @@
   --border-color: #d2dfdc;
   --dark-border-color: #bccdc9;
   --focus-default: 0 0 0 2px rgba(15, 118, 110, 0.22);
-}
-
-/* Main Desk Canvas & Page Wrapper */
-body,
-.main-section,
-.page-container,
-.layout-main,
+}html[data-stt-theme="sage-teal"] /* Main Desk Canvas & Page Wrapper */
+body
+.main-section
+.page-container
+.layout-main
+.layout-main-section-wrapper,
+html[data-stt-theme="sage-teal"] /* Main Desk Canvas & Page Wrapper */
+body
+.main-section
+.page-container
+.layout-main
 .layout-main-section-wrapper {
   background-color: #eef3f2 !important;
-}
-
-/* Left Sidebar & Module Rail */
-.layout-side-section,
-.desk-sidebar,
-.standard-sidebar,
-.body-sidebar-container,
-.body-sidebar,
+}html[data-stt-theme="sage-teal"] /* Left Sidebar & Module Rail */
+.layout-side-section
+.desk-sidebar
+.standard-sidebar
+.body-sidebar-container
+.body-sidebar
+.app-sidebar,
+html[data-stt-theme="sage-teal"] /* Left Sidebar & Module Rail */
+.layout-side-section
+.desk-sidebar
+.standard-sidebar
+.body-sidebar-container
+.body-sidebar
 .app-sidebar {
   background-color: #e5edeb !important;
   border-right: 1px solid #d2dfdc !important;
-}
-
-/* Elevated Cards, Form Sections & List Rows (Soft Off-White instead of Stark White) */
-.frappe-card,
-.widget,
-.form-section,
-.form-dashboard,
-.list-row-container,
-.page-head,
+}html[data-stt-theme="sage-teal"] /* Elevated Cards,
+html[data-stt-theme="sage-teal"] /* Elevated Cards,
+html[data-stt-theme="sage-teal"] Form Sections & List Rows (Soft Off-White instead of Stark White) */
+.frappe-card
+.widget
+.form-section
+.form-dashboard
+.list-row-container
+.page-head
+.std-form-layout > .form-layout > .form-page,
+html[data-stt-theme="sage-teal"] Form Sections & List Rows (Soft Off-White instead of Stark White) */
+.frappe-card
+.widget
+.form-section
+.form-dashboard
+.list-row-container
+.page-head
 .std-form-layout > .form-layout > .form-page {
   background-color: #f8fbfa !important;
   border-color: #d2dfdc !important;
-}
-
-.page-head {
+}html[data-stt-theme="sage-teal"] .page-head,
+html[data-stt-theme="sage-teal"] .page-head {
   border-bottom: 1px solid #d2dfdc !important;
-}
-
-/* Top Navbar */
+}html[data-stt-theme="sage-teal"] /* Top Navbar */
+header.navbar,
+html[data-stt-theme="sage-teal"] /* Top Navbar */
 header.navbar {
   background-color: #f4f8f7 !important;
   border-bottom: 2px solid #0f766e !important;
-}
-
-/* Primary Buttons across Desk, Login, Forms & Portal */
-.btn-primary,
-.btn-primary:focus,
-.btn-primary:active,
-.page-actions .btn-primary,
+}html[data-stt-theme="sage-teal"] /* Primary Buttons across Desk,
+html[data-stt-theme="sage-teal"] /* Primary Buttons across Desk,
+html[data-stt-theme="sage-teal"] Login,
+html[data-stt-theme="sage-teal"] Login,
+html[data-stt-theme="sage-teal"] Forms & Portal */
+.btn-primary
+.btn-primary:focus
+.btn-primary:active
+.page-actions .btn-primary
+.form-message.blue,
+html[data-stt-theme="sage-teal"] Forms & Portal */
+.btn-primary
+.btn-primary:focus
+.btn-primary:active
+.page-actions .btn-primary
 .form-message.blue {
   background-color: #0f766e !important;
   border-color: #0f766e !important;
   color: #ffffff !important;
-}
-
-.btn-primary:hover {
+}html[data-stt-theme="sage-teal"] .btn-primary:hover,
+html[data-stt-theme="sage-teal"] .btn-primary:hover {
   background-color: #0d5c56 !important;
   border-color: #0d5c56 !important;
-}
-
-/* Sidebar Active & Hover States */
-.desk-sidebar .standard-sidebar-item:hover,
+}html[data-stt-theme="sage-teal"] /* Sidebar Active & Hover States */
+.desk-sidebar .standard-sidebar-item:hover
+.standard-sidebar .standard-sidebar-item:hover,
+html[data-stt-theme="sage-teal"] /* Sidebar Active & Hover States */
+.desk-sidebar .standard-sidebar-item:hover
 .standard-sidebar .standard-sidebar-item:hover {
   background-color: #d8e5e2 !important;
-}
-
-.desk-sidebar .standard-sidebar-item.selected,
+}html[data-stt-theme="sage-teal"] .desk-sidebar .standard-sidebar-item.selected
+.standard-sidebar .standard-sidebar-item.selected,
+html[data-stt-theme="sage-teal"] .desk-sidebar .standard-sidebar-item.selected
 .standard-sidebar .standard-sidebar-item.selected {
   background-color: #cde0dc !important;
   color: #0b4f4a !important;
   font-weight: 600;
-}
-
-.desk-sidebar .standard-sidebar-item.selected svg,
+}html[data-stt-theme="sage-teal"] .desk-sidebar .standard-sidebar-item.selected svg
+.desk-sidebar .standard-sidebar-item.selected .sidebar-item-icon,
+html[data-stt-theme="sage-teal"] .desk-sidebar .standard-sidebar-item.selected svg
 .desk-sidebar .standard-sidebar-item.selected .sidebar-item-icon {
   stroke: #0f766e !important;
   color: #0f766e !important;
-}
-
-/* Links & Form Inputs */
+}html[data-stt-theme="sage-teal"] /* Links & Form Inputs */
+a:not(.btn):not(.navbar-brand):not(.nav-link):not(.dropdown-item),
+html[data-stt-theme="sage-teal"] /* Links & Form Inputs */
 a:not(.btn):not(.navbar-brand):not(.nav-link):not(.dropdown-item) {
   color: #0f766e;
-}
-
-.form-control,
-input.form-control,
-select.form-control,
+}html[data-stt-theme="sage-teal"] .form-control
+input.form-control
+select.form-control
+textarea.form-control,
+html[data-stt-theme="sage-teal"] .form-control
+input.form-control
+select.form-control
 textarea.form-control {
   background-color: #eef4f3 !important;
   border-color: #c8d7d4 !important;
-}
-
-.form-control:focus,
-input:focus,
-select:focus,
+}html[data-stt-theme="sage-teal"] .form-control:focus
+input:focus
+select:focus
+textarea:focus,
+html[data-stt-theme="sage-teal"] .form-control:focus
+input:focus
+select:focus
 textarea:focus {
   background-color: #ffffff !important;
   border-color: #0f766e !important;
   box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18) !important;
-}
-
-/* Checkboxes & Toggles */
+}html[data-stt-theme="sage-teal"] /* Checkboxes & Toggles */
+input[type="checkbox"]:checked,
+html[data-stt-theme="sage-teal"] /* Checkboxes & Toggles */
 input[type="checkbox"]:checked {
   background-color: #0f766e !important;
   border-color: #0f766e !important;
-}
-
-/* Detail Forms (Sales Order, Invoice, Quotation, Customer, Item) */
-.form-layout,
-.form-page,
-.form-tabs-list,
-.form-tabs,
-.form-dashboard-section,
-.form-links,
-.form-heatmap,
-.form-assignments,
-.form-attachments,
-.form-shared,
-.form-tags,
-.form-sidebar,
-.comment-box,
+}html[data-stt-theme="sage-teal"] /* Detail Forms (Sales Order,
+html[data-stt-theme="sage-teal"] /* Detail Forms (Sales Order,
+html[data-stt-theme="sage-teal"] Invoice,
+html[data-stt-theme="sage-teal"] Invoice,
+html[data-stt-theme="sage-teal"] Quotation,
+html[data-stt-theme="sage-teal"] Quotation,
+html[data-stt-theme="sage-teal"] Customer,
+html[data-stt-theme="sage-teal"] Customer,
+html[data-stt-theme="sage-teal"] Item) */
+.form-layout
+.form-page
+.form-tabs-list
+.form-tabs
+.form-dashboard-section
+.form-links
+.form-heatmap
+.form-assignments
+.form-attachments
+.form-shared
+.form-tags
+.form-sidebar
+.comment-box
+.timeline-item .timeline-content,
+html[data-stt-theme="sage-teal"] Item) */
+.form-layout
+.form-page
+.form-tabs-list
+.form-tabs
+.form-dashboard-section
+.form-links
+.form-heatmap
+.form-assignments
+.form-attachments
+.form-shared
+.form-tags
+.form-sidebar
+.comment-box
 .timeline-item .timeline-content {
   background-color: #f3f7f6 !important;
   border-color: #d2dfdc !important;
-}
-
-.form-tabs-list {
+}html[data-stt-theme="sage-teal"] .form-tabs-list,
+html[data-stt-theme="sage-teal"] .form-tabs-list {
   background-color: #e7efed !important;
   border-bottom: 1px solid #cddbd8 !important;
-}
-
-.form-tabs .nav-link.active {
+}html[data-stt-theme="sage-teal"] .form-tabs .nav-link.active,
+html[data-stt-theme="sage-teal"] .form-tabs .nav-link.active {
   background-color: #f3f7f6 !important;
   color: #0f766e !important;
   border-bottom: 2px solid #0f766e !important;
   font-weight: 600;
-}
-
-/* Child Tables (Items, Taxes & Charges, Payment Schedule) */
-.frappe-control .form-grid,
-.grid-heading-row,
-.grid-body,
-.grid-row,
-.grid-footer,
+}html[data-stt-theme="sage-teal"] /* Child Tables (Items,
+html[data-stt-theme="sage-teal"] /* Child Tables (Items,
+html[data-stt-theme="sage-teal"] Taxes & Charges,
+html[data-stt-theme="sage-teal"] Taxes & Charges,
+html[data-stt-theme="sage-teal"] Payment Schedule) */
+.frappe-control .form-grid
+.grid-heading-row
+.grid-body
+.grid-row
+.grid-footer
+.data-row,
+html[data-stt-theme="sage-teal"] Payment Schedule) */
+.frappe-control .form-grid
+.grid-heading-row
+.grid-body
+.grid-row
+.grid-footer
 .data-row {
   background-color: #f3f7f6 !important;
   border-color: #d2dfdc !important;
-}
-
-.grid-heading-row {
+}html[data-stt-theme="sage-teal"] .grid-heading-row,
+html[data-stt-theme="sage-teal"] .grid-heading-row {
   background-color: #e4ecea !important;
   color: #132a2e !important;
-}
-
-.grid-row:hover .data-row,
+}html[data-stt-theme="sage-teal"] .grid-row:hover .data-row
+.list-row:hover,
+html[data-stt-theme="sage-teal"] .grid-row:hover .data-row
 .list-row:hover {
   background-color: #e8f0ee !important;
-}
-
-/* List View & Report Tables */
-.frappe-list,
-.list-row,
-.list-row-head,
-.datatable .dt-cell,
+}html[data-stt-theme="sage-teal"] /* List View & Report Tables */
+.frappe-list
+.list-row
+.list-row-head
+.datatable .dt-cell
+.datatable .dt-header .dt-cell,
+html[data-stt-theme="sage-teal"] /* List View & Report Tables */
+.frappe-list
+.list-row
+.list-row-head
+.datatable .dt-cell
 .datatable .dt-header .dt-cell {
   background-color: #f3f7f6 !important;
   border-color: #d2dfdc !important;
-}
-
-.list-row-head,
+}html[data-stt-theme="sage-teal"] .list-row-head
+.datatable .dt-header .dt-cell,
+html[data-stt-theme="sage-teal"] .list-row-head
 .datatable .dt-header .dt-cell {
   background-color: #e4ecea !important;
-}
-
-/* Modals, Popovers & Awesomebar Search */
-.modal-content,
-.modal-header,
-.modal-body,
-.modal-footer,
+}html[data-stt-theme="sage-teal"] /* Modals,
+html[data-stt-theme="sage-teal"] /* Modals,
+html[data-stt-theme="sage-teal"] Popovers & Awesomebar Search */
+.modal-content
+.modal-header
+.modal-body
+.modal-footer
+.awesomplete > ul,
+html[data-stt-theme="sage-teal"] Popovers & Awesomebar Search */
+.modal-content
+.modal-header
+.modal-body
+.modal-footer
 .awesomplete > ul {
   background-color: #f3f7f6 !important;
   border-color: #c8d7d4 !important;
-}
-
-/* Frappe v16 Surface Custom Properties & Utility Overrides */
-:root,
-[data-theme="light"],
+}html[data-stt-theme="sage-teal"] /* Frappe v16 Surface Custom Properties & Utility Overrides */
+body,
+html[data-stt-theme="sage-teal"] /* Frappe v16 Surface Custom Properties & Utility Overrides */
 body {
   --surface-white: #f2f6f5 !important;
   --surface-gray-1: #e9f0ee !important;
@@ -217,32 +279,45 @@ body {
   --bg-color: #e8efed !important;
   --card-bg: #f2f6f5 !important;
   --sidebar-bg: #e1eae8 !important;
-}
-
-/* Override Frappe v16 Tailwind bg-white / bg-gray-50 inside Desk (/app) */
-body[data-route] .bg-white,
-.layout-main .bg-white,
-.page-body .bg-white,
-.form-layout .bg-white,
-.std-form-layout .bg-white,
-.form-section,
-.form-column,
-.section-body,
-.form-dashboard,
-.form-tabs-list,
-.page-card,
+}html[data-stt-theme="sage-teal"] /* Override Frappe v16 Tailwind bg-white / bg-gray-50 inside Desk (/app) */
+body[data-route] .bg-white
+.layout-main .bg-white
+.page-body .bg-white
+.form-layout .bg-white
+.std-form-layout .bg-white
+.form-section
+.form-column
+.section-body
+.form-dashboard
+.form-tabs-list
+.page-card
+.layout-main-section,
+html[data-stt-theme="sage-teal"] /* Override Frappe v16 Tailwind bg-white / bg-gray-50 inside Desk (/app) */
+body[data-route] .bg-white
+.layout-main .bg-white
+.page-body .bg-white
+.form-layout .bg-white
+.std-form-layout .bg-white
+.form-section
+.form-column
+.section-body
+.form-dashboard
+.form-tabs-list
+.page-card
 .layout-main-section {
   background-color: #f2f6f5 !important;
-}
-
-body[data-route] .bg-gray-50,
-.layout-main .bg-gray-50,
+}html[data-stt-theme="sage-teal"] body[data-route] .bg-gray-50
+.layout-main .bg-gray-50
+.page-body .bg-gray-50,
+html[data-stt-theme="sage-teal"] body[data-route] .bg-gray-50
+.layout-main .bg-gray-50
 .page-body .bg-gray-50 {
   background-color: #e7efed !important;
-}
-
-/* Read-only / Disabled Field Boxes inside Forms */
-.like-disabled-input,
+}html[data-stt-theme="sage-teal"] /* Read-only / Disabled Field Boxes inside Forms */
+.like-disabled-input
+.control-value.like-disabled-input,
+html[data-stt-theme="sage-teal"] /* Read-only / Disabled Field Boxes inside Forms */
+.like-disabled-input
 .control-value.like-disabled-input {
   background-color: #e6eeec !important;
   border-color: #cddbd8 !important;
@@ -250,6 +325,19 @@ body[data-route] .bg-gray-50,
 }
 
 /* Split-Screen List + Form Pane View */
+
+html[data-stt-theme="sage-teal"] .body-sidebar-container,
+html[data-stt-theme="sage-teal"] .body-sidebar-container,
+html[data-stt-theme="sage-teal"] .body-sidebar,
+html[data-stt-theme="sage-teal"] .body-sidebar,
+html[data-stt-theme="sage-teal"] .dock,
+html[data-stt-theme="sage-teal"] .dock,
+html[data-stt-theme="sage-teal"] .sidebar-panel,
+html[data-stt-theme="sage-teal"] .sidebar-panel {
+  background-color: #e5edeb !important;
+  border-right: 1px solid #d2dfdc !important;
+}
+
 body.stt-split-active .page-container:not([style*="display: none"]) .layout-main {
   display: flex !important;
   flex-direction: row !important;
@@ -474,4 +562,28 @@ html.stt-in-iframe .layout-main-section-wrapper {
   padding-left: 0 !important;
   width: 100% !important;
   max-width: 100% !important;
+}
+
+
+/* Restore native Frappe Light/Dark palette when user explicitly selects Light or Dark */
+html[data-stt-active="0"] body,
+html[data-stt-active="0"] .main-section,
+html[data-stt-active="0"] .page-container {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+}
+
+/* Theme Switcher Modal Preview Card for Sage Teal */
+.theme-preview-container[data-theme="sage-teal"] .theme-preview-frame {
+  background: #f0fdfa !important;
+  border-color: #0f766e !important;
+}
+.theme-preview-container[data-theme="sage-teal"] .theme-preview-titlebar {
+  background: #132a2e !important;
+}
+.theme-preview-container[data-theme="sage-teal"] .theme-preview-sidebar {
+  background: #e6f4f1 !important;
+}
+.theme-preview-container[data-theme="sage-teal"] .theme-preview-header-action {
+  background: #0f766e !important;
 }

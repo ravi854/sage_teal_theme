@@ -280,7 +280,9 @@ app_license = "mit"
 # ignore_translatable_strings_from = []
 
 
-app_include_css = ["/assets/sage_teal_theme/css/sage_teal_theme.css?v=8"]
-web_include_css = ["/assets/sage_teal_theme/css/sage_teal_theme.css?v=8"]
+app_include_css = ["/assets/sage_teal_theme/css/sage_teal_theme.css?v=11"]
+web_include_css = ["/assets/sage_teal_theme/css/sage_teal_theme.css?v=11"]
 
-app_include_js = ["/assets/sage_teal_theme/js/split_pane.js?v=9"]
+app_include_js = ["/assets/sage_teal_theme/js/theme_option.js?v=8", "/assets/sage_teal_theme/js/split_pane.js?v=9"]
+
+extend_bootinfo = "sage_teal_theme.api.extend_bootinfo"
